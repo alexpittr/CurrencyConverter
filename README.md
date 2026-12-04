@@ -1,2 +1,1 @@
-# CurrencyConverter
-
+This is a project written in python using the customtkinter and requests libraries. This project can be used for converting from a certain currency to an other one. It uses the real time exchange rates 
