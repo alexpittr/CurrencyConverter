@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency Converter Οδηγός</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1f24; --muted:#5f6670; --line:#e3e1da;
+  --accent:#1f8a5b; --accent-soft:#e3f3ea; --warn:#b4541a; --warn-soft:#fbeee4;
+  --run:#2b5fb8; --run-soft:#e6eefb;
+  --code-bg:#1e2128; --code-ink:#e8e6e1; --kw:#7cc4ff; --str:#b5e48c; --com:#8a93a3; --fn:#ffd479;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15171b; --card:#1d2026; --ink:#e9e7e2; --muted:#9aa1ab; --line:#2c3038;
+    --accent:#4cc38a; --accent-soft:#1d3229; --warn:#f0a066; --warn-soft:#3a2a1f;
+    --run:#8ab4ff; --run-soft:#1f2a3d; --code-bg:#0f1115;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:40px 0 10px}
+header h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.5px}
+header p{margin:0;color:var(--muted);max-width:640px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{margin:0 0 8px;font-size:1.35rem}
+h3{font-size:1.02rem;margin:22px 0 6px}
+.lead{color:var(--muted);margin:0 0 10px}
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.word{background:#1a1a1a;border-radius:14px;height:120px;display:flex;align-items:center;justify-content:center;font:800 46px/1 Arial,sans-serif;letter-spacing:1px;transition:background .15s}
+.demo-side input{width:100%;padding:10px 12px;font-family:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.demo-side .pts{font-weight:700;color:var(--accent);margin-top:8px}
+@media (max-width:640px){.demo{grid-template-columns:1fr}}
+/* tabs */
+.tabs{display:flex;gap:8px;margin:26px 0 0;flex-wrap:wrap}
+.tabs button{flex:1;min-width:150px;padding:12px 14px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--bg);color:var(--muted);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:left}
+.tabs button small{display:block;font-weight:400;font-size:.8rem}
+.tabs button.on{background:var(--card);color:var(--ink);border-top:3px solid var(--accent)}
+.panel{display:none;margin-top:0;border-top-left-radius:0}
+.panel.on{display:block}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0 6px}
+.goal div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.93rem}
+.goal b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:var(--accent)}
+.step{border-left:3px solid var(--line);padding:2px 0 4px 16px;margin:18px 0}
+.step h3{margin:0 0 4px}
+.step h3 span{color:var(--accent);margin-right:6px}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:.92rem;color:var(--muted)}
+details[open] summary{color:var(--ink);border-bottom:1px solid var(--line)}
+details > div{padding:8px 12px}
+.run{background:var(--run-soft);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.run b{color:var(--run)}
+.trap{background:var(--warn-soft);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.trap b{color:var(--warn)}
+.tip{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.93rem}
+.tip b{color:var(--accent)}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,"Courier New",monospace;margin:6px 0}
+pre .k{color:var(--kw)} pre .s{color:var(--str)} pre .c{color:var(--com);font-style:italic} pre .f{color:var(--fn)} pre .q{color:#ff8c8c;font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre code{background:none;padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{margin-top:5px;accent-color:var(--accent);width:17px;height:17px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+footer{color:var(--muted);text-align:center;font-size:.85rem;padding:20px 16px 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>💱 Currency Converter: ο οδηγός σου</h1>
+  <p>Θα φτιάξεις έναν μετατροπέα νομισμάτων σε τρεις εκδόσεις. Ξεκίνα από το v1 και πήγαινε στο επόμενο μόνο όταν δουλεύει. Άνοιξε τις βοήθειες μόνο όταν κολλήσεις, και πρώτα τη «Βοήθεια 1».</p>
+</header>
+
+<section>
+  <h2>Το πρόγραμμα</h2>
+  <p class="lead">Ο χρήστης γράφει ένα ποσό και διαλέγει δύο νομίσματα. Το πρόγραμμα ρωτά μέσω internet την <b>πραγματική</b> ισοτιμία της στιγμής και δείχνει το αποτέλεσμα.</p>
+  <h3>Τι είναι ένα API</h3>
+  <p>Ένα API είναι μια «πόρτα» ενός site που απαντά σε προγράμματα αντί για ανθρώπους. Του στέλνουμε μια ερώτηση με τη μορφή URL και μας απαντά με δεδομένα σε μορφή <b>JSON</b>. Εμείς θα χρησιμοποιήσουμε το <b>Alpha Vantage</b>.</p>
+  <div class="trap"><b>Πριν ξεκινήσεις:</b> χρειάζεσαι τη βιβλιοθήκη <code>requests</code>. Στο τερματικό: <code>pip install requests</code></div>
+  <h3>1. Η ερώτηση: ένα URL</h3>
+  <p>Το URL λέει στο API τι θέλουμε, με κομμάτια της μορφής <code>όνομα=τιμή</code> ενωμένα με <code>&amp;</code>:</p>
+<pre><code>https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE
+    <span class="c">&amp;from_currency=</span><span class="s">EUR</span>     <span class="c">← από ποιο νόμισμα</span>
+    <span class="c">&amp;to_currency=</span><span class="s">USD</span>       <span class="c">← σε ποιο νόμισμα</span>
+    <span class="c">&amp;apikey=</span><span class="s">K3MQO5ISZGAYC6NI</span>  <span class="c">← το "κλειδί" μας</span></code></pre>
+  <h3>2. Η απάντηση: JSON, δηλαδή λεξικό μέσα σε λεξικό</h3>
+<pre><code>{
+  <span class="s">"Realtime Currency Exchange Rate"</span>: {
+    <span class="s">"1. From_Currency Code"</span>: <span class="s">"EUR"</span>,
+    <span class="s">"3. To_Currency Code"</span>: <span class="s">"USD"</span>,
+    <span class="s">"5. Exchange Rate"</span>: <span class="q">"1.08120000"</span>,      <span class="c">← αυτό θέλουμε!</span>
+    <span class="s">"6. Last Refreshed"</span>: <span class="s">"2026-10-26 13:45:01"</span>,
+    ...
+  }
+}</code></pre>
+  <p>Με το <code>.json()</code> η απάντηση γίνεται κανονικό λεξικό της Python. Για να φτάσουμε στην ισοτιμία, ανοίγουμε πρώτα το εξωτερικό λεξικό και μετά το εσωτερικό. Η τιμή είναι <b>string</b>, οπότε θέλει <code>float</code>.</p>
+  <h3>3. Η συνάρτηση που μιλάει με το internet</h3>
+  <p>Αυτή τη συνάρτηση την αντιγράφεις όπως είναι στην αρχή του προγράμματος, κάτω από τα <code>import</code>. Όλο το υπόλοιπο πρόγραμμα απλά την καλεί.</p>
+<pre><code><span class="k">import</span> requests
+
+API_KEY = <span class="s">"K3MQO5ISZGAYC6NI"</span>
+
+<span class="k">def</span> <span class="f">get_rate</span>(frm, to):
+    url = (<span class="s">"https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE"</span>
+           f<span class="s">"&amp;from_currency={frm}&amp;to_currency={to}&amp;apikey={API_KEY}"</span>)
+    data = requests.get(url).json()
+    <span class="k">return</span> float(data[<span class="s">"Realtime Currency Exchange Rate"</span>][<span class="s">"5. Exchange Rate"</span>])</code></pre>
+  <div class="tip"><b>Δοκίμασέ τη μόνη της:</b> πρόσθεσε προσωρινά <code>print(get_rate("EUR", "USD"))</code> και τρέξε. Πρέπει να δεις έναν αριθμό κοντά στο 1.08. Μετά σβήσε το print.</div>
+  <div class="trap"><b>KeyError: 'Realtime Currency Exchange Rate';</b> Το δωρεάν κλειδί δέχεται περιορισμένα αιτήματα ανά ημέρα. Όταν τελειώσουν, το API απαντά με ένα μήνυμα αντί για ισοτιμία, οπότε το κλειδί που ψάχνουμε δεν υπάρχει. Κάνε <code>print(data)</code> μέσα στη συνάρτηση για να δεις τι απάντησε.</div>
+</section>
+
+<div class="tabs">
+  <button class="on" data-t="v1">v1 · Λειτουργικό<small>Να μετατρέπει σωστά</small></button>
+  <button data-t="v2">v2 · Εμφάνιση<small>Να είναι ωραίο</small></button>
+  <button data-t="v3">v3 · Έξτρα<small>Swap, δεκαδικά, ιστορικό</small></button>
+</div>
+
+<!-- ===================== v1 ===================== -->
+<section class="panel on" id="v1">
+  <h2>v1: Να μετατρέπει σωστά</h2>
+  <div class="goal">
+    <div><b>Widgets</b>Labels, 1 Entry, 2 ComboBox, 2 Buttons</div>
+    <div><b>Μεταβλητές</b>Μόνο <code>API_KEY</code> και η λίστα <code>currencies</code></div>
+    <div><b>Συναρτήσεις</b><code>get_rate</code> (έτοιμη), <code>convert</code>, <code>clear</code></div>
+  </div>
+
+  <div class="step">
+    <h3><span>1</span>Το παράθυρο με grid</h3>
+    <p>Αυτή τη φορά τοποθετούμε τα widgets με <code>grid</code>: στη στήλη 0 οι «ετικέτες», στη στήλη 1 τα πεδία.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 10px">
+      <tr><td style="padding:4px 8px;border-bottom:1px solid var(--line)"><b>row 0</b></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)" colspan="2">Τίτλος «Currency Converter» (και στις 2 στήλες: <code>columnspan=2</code>)</td></tr>
+      <tr><td style="padding:4px 8px;border-bottom:1px solid var(--line)"><b>row 1</b></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">Label «Ποσό:»</td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">Entry <code>ent</code></td></tr>
+      <tr><td style="padding:4px 8px;border-bottom:1px solid var(--line)"><b>row 2</b></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">Label «Από:»</td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">ComboBox <code>cb_from</code></td></tr>
+      <tr><td style="padding:4px 8px;border-bottom:1px solid var(--line)"><b>row 3</b></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">Label «Σε:»</td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">ComboBox <code>cb_to</code></td></tr>
+      <tr><td style="padding:4px 8px;border-bottom:1px solid var(--line)"><b>row 4</b></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)"></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)">Button «Convert»</td></tr>
+      <tr><td style="padding:4px 8px;border-bottom:1px solid var(--line)"><b>row 5</b></td><td style="padding:4px 8px;border-bottom:1px solid var(--line)" colspan="2">Label <code>lbl_result</code> με «—»</td></tr>
+      <tr><td style="padding:4px 8px"><b>row 6</b></td><td style="padding:4px 8px"></td><td style="padding:4px 8px">Button «Clear»</td></tr>
+    </table>
+    <details><summary>Βοήθεια 1: πώς στοιχίζω τις ετικέτες δεξιά;</summary><div>Με <code>sticky="e"</code> μέσα στο <code>grid(...)</code>: η ετικέτα «κολλάει» στην ανατολική πλευρά του κελιού της, δίπλα στο πεδίο.</div></details>
+    <details><summary>Βοήθεια 2: κομμάτι κώδικα</summary><div>
+<pre><code>ctk.CTkLabel(app, text=<span class="s">"Ποσό:"</span>).grid(row=1, column=0, padx=10, pady=8, sticky=<span class="s">"e"</span>)
+ent = ctk.CTkEntry(app, placeholder_text=<span class="s">"π.χ. 100"</span>)
+ent.grid(row=1, column=1, padx=10, pady=8)</code></pre></div></details>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> βλέπεις όλη τη φόρμα στοιχισμένη σε δύο στήλες. Τα κουμπιά δεν κάνουν τίποτα ακόμα.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>2</span>Τα νομίσματα στα ComboBox</h3>
+    <p>Φτιάξε μια λίστα <code>currencies = ["EUR", "USD", "GBP", "CAD", "INR", "CNY", "DKK"]</code> και δώσ' τη ως <code>values</code> και στα δύο ComboBox. Βάλε <code>state="readonly"</code> για να μη γράφει ο χρήστης μέσα, και αρχικές τιμές EUR και USD.</p>
+    <details><summary>Βοήθεια 1</summary><div>
+<pre><code>cb_from = ctk.CTkComboBox(app, values=currencies, state=<span class="s">"readonly"</span>)
+cb_from.set(<span class="s">"EUR"</span>)</code></pre></div></details>
+    <div class="tip"><b>Γιατί readonly;</b> Αν ο χρήστης γράψει «euro», το API δεν ξέρει τέτοιο νόμισμα. Με readonly μπορεί μόνο να διαλέξει κωδικό από τη λίστα.</div>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> τα ComboBox δείχνουν EUR και USD. Ανοίγοντάς τα βλέπεις και τα 7 νομίσματα και δεν μπορείς να γράψεις μέσα.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>3</span>convert(): η μετατροπή</h3>
+    <p>Διαβάζει το ποσό, το πολλαπλασιάζει με την ισοτιμία που δίνει η <code>get_rate</code> για τα δύο επιλεγμένα νομίσματα και γράφει στο <code>lbl_result</code> π.χ. «108.12 USD». Σύνδεσέ τη με το κουμπί Convert.</p>
+    <details><summary>Βοήθεια 1: γιατί float;</summary><div>Το <code>ent.get()</code> δίνει πάντα <b>string</b>. Το <code>"100" * 1.08</code> βγάζει σφάλμα. Το <code>float(...)</code> το κάνει αριθμό και δέχεται και δεκαδικά (π.χ. 12.5).</div></details>
+    <details><summary>Βοήθεια 2: 2 δεκαδικά</summary><div>Μέσα σε f-string, το <code>:.2f</code> δείχνει τον αριθμό με 2 δεκαδικά:
+<pre><code>lbl_result.configure(text=f<span class="s">"{result:.2f} {cb_to.get()}"</span>)</code></pre></div></details>
+    <details><summary>Βοήθεια 3: όλη η πράξη</summary><div>
+<pre><code>result = float(ent.get()) * get_rate(cb_from.get(), cb_to.get())</code></pre>Η Python υπολογίζει από αριστερά: πρώτα το <code>float(ent.get())</code>. Αν το ποσό είναι λάθος, το πρόγραμμα σταματά <b>πριν</b> ξοδέψει αίτημα στο API.</div></details>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> 100 EUR → USD δίνει κάτι κοντά στα <b>108 USD</b> (η ισοτιμία αλλάζει κάθε λεπτό!). Το παράθυρο «παγώνει» για λίγο όσο περιμένει απάντηση: αυτό είναι φυσιολογικό.</div>
+    <div class="trap"><b>Τι γίνεται αν γράψω «abc»;</b> Δοκίμασέ το! Στο τερματικό εμφανίζεται <code>ValueError: could not convert string to float</code>. Διάβασε το μήνυμα: σου λέει ακριβώς ποια γραμμή και γιατί.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>4</span>clear(): καθαρισμός</h3>
+    <p>Σβήνει το ποσό από το Entry και ξαναβάζει «—» στο αποτέλεσμα.</p>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> μετατρέπεις, πατάς Clear, και Entry και αποτέλεσμα είναι όπως στην αρχή.</div>
+  </div>
+</section>
+
+<!-- ===================== v2 ===================== -->
+<section class="panel" id="v2">
+  <h2>v2: Να είναι ωραίο</h2>
+  <p class="lead">Ξεκίνα από ένα αντίγραφο του v1. Οι <code>convert</code> και <code>clear</code> μένουν ίδιες, αλλάζει μόνο η εμφάνιση.</p>
+  <div class="goal">
+    <div><b>Νέο widget</b>Switch για σκούρο / ανοιχτό θέμα</div>
+    <div><b>Νέα ιδέα</b><code>grid_columnconfigure</code> για κεντράρισμα</div>
+    <div><b>Νέες μεταβλητές</b>Καμία!</div>
+  </div>
+
+  <div class="step">
+    <h3><span>1</span>Κεντράρισμα του grid</h3>
+    <p>Στο v1 όλα «κολλάνε» αριστερά, γιατί οι στήλες είναι μόνο όσο φαρδιές χρειάζονται. Με μία γραμμή λες στις 2 στήλες να μοιραστούν όλο το πλάτος του παραθύρου:</p>
+<pre><code>app.grid_columnconfigure((0, 1), weight=1)</code></pre>
+    <p>Τώρα δώσε στις ετικέτες <code>sticky="e"</code> και στα πεδία <code>sticky="w"</code>, ώστε να «αγκαλιάζουν» τη μέση του παραθύρου.</p>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> άλλαξε το μέγεθος του παραθύρου με το ποντίκι. Η φόρμα μένει στο κέντρο.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>2</span>Switch και τίτλος</h3>
+    <p>Βάλε το switch στη γραμμή 0, στήλη 1, πάνω δεξιά (<code>sticky="e"</code>). Από κάτω, μεγάλο τίτλο «💱 Currency Converter» και ένα γκρι υπότιτλο «Ζωντανές ισοτιμίες · Alpha Vantage». Η συνάρτηση του switch γράφεται σε <b>μία γραμμή, χωρίς if</b>, όπως στο Color Game.</p>
+    <details><summary>Βοήθεια 1</summary><div>Θυμήσου τα <code>onvalue="light"</code> και <code>offvalue="dark"</code>. Μετά το <code>sw.get()</code> δίνει κατευθείαν αυτό που θέλει η <code>ctk.set_appearance_mode()</code>.</div></details>
+    <div class="trap"><b>Προσοχή:</b> πρόσθεσες γραμμές από πάνω, οπότε όλα τα <code>row=</code> από κάτω πρέπει να μετακινηθούν.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>3</span>Το αποτέλεσμα σε «κουτί»</h3>
+    <p>Το αποτέλεσμα είναι ό,τι πιο σημαντικό στην οθόνη. Κάν' το μεγάλο (μέγεθος 28, bold), ανοιχτοπράσινο, πάνω σε σταθερό σκούρο φόντο με στρογγυλές γωνίες.</p>
+    <details><summary>Βοήθεια 1</summary><div>Οι ρυθμίσεις: <code>text_color="lightgreen"</code>, <code>fg_color="#1a1a1a"</code>, <code>corner_radius=15</code>, <code>width=300</code>, <code>height=80</code></div></details>
+  </div>
+
+  <div class="step">
+    <h3><span>4</span>Γυάλισμα</h3>
+    <ul>
+      <li>Πεδία πλάτους 180 και ύψους 36, ετικέτες μεγέθους 15</li>
+      <li>Κουμπιά πλάτους 300 με <code>corner_radius=20</code>, και στις 2 στήλες</li>
+      <li>«🔄 Convert» μεγάλο, «🧹 Clear» γκρι (<code>fg_color="gray40"</code>, <code>hover_color="gray30"</code>)</li>
+      <li>Πράσινο θέμα: <code>ctk.set_default_color_theme("green")</code></li>
+    </ul>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> λειτουργεί ακριβώς όπως το v1, αλλά δείχνει σαν πραγματική εφαρμογή, και σε light και σε dark.</div>
+  </div>
+</section>
+
+<!-- ===================== v3 ===================== -->
+<section class="panel" id="v3">
+  <h2>v3: Έξτρα λειτουργίες</h2>
+  <p class="lead">Ξεκίνα από αντίγραφο του v2. Κάθε βήμα είναι ανεξάρτητο: τελείωσε ένα, τρέξε το, πήγαινε στο επόμενο.</p>
+  <div class="goal">
+    <div><b>Νέα widgets</b>Segmented Button, CheckBox, κουμπί ⇅</div>
+    <div><b>Νέες μεταβλητές</b>Καμία global!</div>
+    <div><b>Κανόνας</b>Κανένα <code>if</code> σε όλο το πρόγραμμα!</div>
+  </div>
+
+  <div class="step">
+    <h3><span>1</span>Κουμπί ⇅: αλλαγή νομισμάτων</h3>
+    <p>Ένα μικρό κουμπί ανάμεσα στα δύο ComboBox. Όταν πατηθεί, το «Από» παίρνει την τιμή του «Σε» και το αντίστροφο.</p>
+    <details><summary>Βοήθεια 1: γιατί δεν δουλεύει έτσι;</summary><div>
+<pre><code>cb_from.set(cb_to.get())
+cb_to.set(cb_from.get())     <span class="c"># ;;; και τα δύο έγιναν ίδια!</span></code></pre>Μετά την πρώτη γραμμή, η αρχική τιμή του <code>cb_from</code> έχει χαθεί. Πρέπει να διαβάσεις <b>και τις δύο</b> τιμές πριν αλλάξεις οποιαδήποτε.</div></details>
+    <details><summary>Βοήθεια 2</summary><div>
+<pre><code>a, b = cb_from.get(), cb_to.get()</code></pre>Τώρα τα <code>a</code> και <code>b</code> κρατάνε τις παλιές τιμές. Τι κάνεις με αυτά;</div></details>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> EUR → USD, πατάς ⇅, γίνεται USD → EUR.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>2</span>Enter για μετατροπή</h3>
+    <p>Το Enter να κάνει ό,τι και το κουμπί Convert. Είναι η ίδια λύση με το Enter στο Color Game.</p>
+    <details><summary>Βοήθεια 1</summary><div>Δώσε όνομα στο κουμπί (<code>btn = ...</code> και το <code>.grid()</code> σε ξεχωριστή γραμμή!) και χρησιμοποίησε <code>btn.invoke()</code>.</div></details>
+  </div>
+
+  <div class="step">
+    <h3><span>3</span>Δεκαδικά με Segmented Button</h3>
+    <p>Ένα Segmented Button με επιλογές «0», «2», «4» (προεπιλογή «2») καθορίζει με πόσα δεκαδικά δείχνεται το αποτέλεσμα.</p>
+    <details><summary>Βοήθεια 1: χωρίς if;</summary><div>Στο <code>:.2f</code> το <code>2</code> μπορεί να έρθει από μεταβλητή, βάζοντάς το σε δεύτερα άγκιστρα μέσα στο f-string: <code>:.{...}f</code></div></details>
+    <details><summary>Βοήθεια 2</summary><div>
+<pre><code>f<span class="s">"{result:.{seg.get()}f}"</span>     <span class="c"># με "4" γίνεται {result:.4f}</span></code></pre></div></details>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> 100 EUR → USD με «0» δίνει <b>108 USD</b> και με «4» δίνει <b>108.0000 USD</b>.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>4</span>CheckBox «Δείξε την ισοτιμία»</h3>
+    <p>Όταν είναι τσεκαρισμένο, κάτω από το αποτέλεσμα εμφανίζεται μια δεύτερη γραμμή, π.χ. «1 EUR = 1.0800 USD». Όταν δεν είναι, δεν εμφανίζεται.</p>
+    <details><summary>Βοήθεια 1: πρώτα η ισοτιμία</summary><div>Βάλε το αποτέλεσμα της <code>get_rate(...)</code> σε μια τοπική μεταβλητή <code>rate</code> μέσα στη <code>convert</code>. Τη χρειάζεσαι για το αποτέλεσμα <b>και</b> για τη δεύτερη γραμμή, και έτσι γίνεται <b>ένα</b> αίτημα στο API αντί για δύο.</div></details>
+    <details><summary>Βοήθεια 2: χωρίς if;</summary><div>Δοκίμασε στο τερματικό της Python: <code>"abc" * 1</code> και <code>"abc" * 0</code>. Τι δίνει το <code>chk.get()</code>;</div></details>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> με τσεκαρισμένο το checkbox, το κουτί του αποτελέσματος δείχνει δύο γραμμές.</div>
+  </div>
+
+  <div class="step">
+    <h3><span>5</span>Ιστορικό (τελευταία 5)</h3>
+    <p>Στο κάτω μέρος, ένα label «Ιστορικό» και από κάτω ένα label <code>lbl_hist</code> (με <code>justify="left"</code>). Κάθε μετατροπή προσθέτει <b>πάνω-πάνω</b> μια γραμμή, π.χ. «100 EUR → 108.00 USD». Κρατάμε μόνο τις 5 πιο πρόσφατες.</p>
+    <details><summary>Βοήθεια 1</summary><div>Είναι ακριβώς η ίδια τεχνική με το ιστορικό του Color Game: τα παλιά διαβάζονται από το label με <code>cget("text")</code>, μετά <code>split("\n")</code>, <code>[:5]</code>, <code>"\n".join(...)</code>.</div></details>
+    <details><summary>Βοήθεια 2: μη γράψεις το κείμενο δύο φορές</summary><div>Το «108.00 USD» το χρειάζεσαι και στο αποτέλεσμα και στο ιστορικό. Φτιάξ' το μία φορά σε μια τοπική μεταβλητή <code>text</code> και χρησιμοποίησέ το και στα δύο.</div></details>
+    <div class="run"><b>ΤΡΕΞΕ ΤΟ:</b> κάνε 6 μετατροπές. Βλέπεις τις 5 τελευταίες, με την πιο πρόσφατη πάνω.</div>
+  </div>
+</section>
+
+<section>
+  <h2>✅ Λίστα ελέγχου</h2>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="check" id="cl">
+    <label><input type="checkbox">Το <code>print(get_rate("EUR", "USD"))</code> δίνει αριθμό</label>
+    <label><input type="checkbox">Τα ComboBox είναι <code>readonly</code></label>
+    <label><input type="checkbox">100 EUR → USD δίνει περίπου 108 USD</label>
+        <label><input type="checkbox">Δέχεται δεκαδικό ποσό (π.χ. 12.5)</label>
+    <label><input type="checkbox">Το Clear καθαρίζει και το ποσό και το αποτέλεσμα</label>
+    <label><input type="checkbox">v2: η φόρμα μένει στο κέντρο όταν μεγαλώνει το παράθυρο</label>
+    <label><input type="checkbox">v3: το ⇅ δεν κάνει τα δύο νομίσματα ίδια</label>
+    <label><input type="checkbox">v3: κάθε μετατροπή κάνει μόνο ένα αίτημα στο API</label>
+    <label><input type="checkbox">v3: δεν υπάρχει κανένα <code>if</code> σε όλο το πρόγραμμα</label>
+  </div>
+</section>
+</div>
+<footer>IT Experts · CustomTkinter · Currency Converter</footer>
+
+<script>
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button,.panel").forEach(e=>e.classList.remove("on"));
+  b.classList.add("on");document.getElementById(b.dataset.t).classList.add("on");
+});
+const boxes=[...document.querySelectorAll("#cl input")];
+boxes.forEach(c=>c.onchange=()=>{document.getElementById("pb").style.width=(boxes.filter(x=>x.checked).length/boxes.length*100)+"%"});
+</script>
+</body>
+</html>
